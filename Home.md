@@ -1,3 +1,3 @@
 En esta wiki ire dejando la informacion que encuentre sobre el tema joysticks.
 1. [JOYSTICKS Y SPECTRUM](https://github.com/leorrr/ps2x2pico-JoySticks/wiki/JOYSTICKS-Y-SPECTRUM)
-2. Sega Genesis joystick controller pins and signals
+2. [Sega Genesis joystick controller pins and signals](https://pinoutguide.com/Game/genesiscontroller_pinout.shtml)
