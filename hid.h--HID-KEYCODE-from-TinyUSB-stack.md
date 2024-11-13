@@ -1,3 +1,4 @@
+'''
 /*
  * The MIT License (MIT)
  *
@@ -1225,3 +1226,4 @@ enum {
 #endif /* _TUSB_HID_H__ */
 
 /// @}
+'''
