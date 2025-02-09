@@ -155,17 +155,17 @@ se definen como sigue:
 DEF FN j()=IN 31 - para leer el joystick
 DEF FN z()=FN j()>15 - para leer cuando se pulsa el boton de disparo
 
-   26     24      25
-     *     *     *
-      10   8    9
-        \  ^  /
-         \ ¡ /
-18 * 2 < - 0 - > 1 * 17
-         / ! \
-        /  v  \
-      6    4    5
-     *     *     *
-   22     20      21
+       26     24      25
+         *     *     *
+          10   8    9
+            \  ^  /
+             \ ¡ /
+    18 * 2 < - 0 - > 1 * 17
+             / ! \
+            /  v  \
+          6    4    5
+         *     *     *
+        22     20      21
 
 disparo = 16 (*)
 
@@ -180,17 +180,17 @@ sigue:
 DEF FN j()= IN 127 - lee el joystick
 DEF FN z()= FN j() < 128 - lee cuando se pulsa el boton de disparo
 
-      122     126     118
-         *     *     *
-         250  254  246
-            \  ^  /
-             \ ¡ /
-123 * 251 < - 255 - > 247 * 119
-             / ! \
-            /  v  \
-         249  253  245
-         *     *     *
-      121     125     117
+          122     126     118
+             *     *     *
+             250  254  246
+                \  ^  /
+                 \ ¡ /
+    123 * 251 < - 255 - > 247 * 119
+                 / ! \
+                /  v  \
+             249  253  245
+             *     *     *
+          121     125     117
 
 disparo = 127 (*)
 
@@ -216,17 +216,17 @@ bit 4   'izq.'		   bit 0    'izq.'
 De ese modo la función para leer los joysticks 1 y 2 es:
 DEF FN j()=IN 61438 - 170	DEF FN j()=IN 63486 - 165
 
-    2      18      10		    1      2       0
-     *     *      *		     +     +      +
-      3    19   11		      17   18   16
-        \  ^   /			\  ^   /
-         \ ¡  /				 \ ¡  /
- 4 * 5 < - 21 - > 13 * 12	9 + 25 < - 26 - > 24 + 8
-         / !  \				 / !  \
-        /  v   \			/  v   \
-      1    17    9		      21   22   20
-     *     *      *		     +     +      +
-    0      16      8		    5      6       4
+        2      18      10		    1      2       0
+         *     *      *		     +     +      +
+          3    19   11		      17   18   16
+            \  ^   /			\  ^   /
+             \ ¡  /				 \ ¡  /
+     4 * 5 < - 21 - > 13 * 12	9 + 25 < - 26 - > 24 + 8
+             / !  \				 / !  \
+            /  v   \			/  v   \
+          1    17    9		      21   22   20
+         *     *      *		     +     +      +
+        0      16      8		    5      6       4
 
 disparo = 20 (*)		disparo = 10 (+)
 
@@ -285,50 +285,50 @@ Para cerrar un listado ejemplo originalmente publicado por tu TUMicro #5
 como demostracion de las funciones joystick de Atari, pero adaptado para
 Kempston:
 
-10 REM "JOYSTICK"
-20 DEF FN j()=IN 31: DEF FN z()=FN j()>15
-30 LET x=40:LET y=20:LET c=0
-90 PLOT x,y
-100 LET a=FN j()
-200 IF a=4 THEN LET y=y-1:GOTO 300
-210 IF a=5 THEN LET y=y-1:LET x=x+1:GOTO 300
-220 IF a=1 THEN LET x=x+1:GOTO 300
-230 IF a=9 THEN LET x=x+1:LET y=y+1:GOTO 300
-240 IF a=8 THEN LET y=y+1:GOTO 300
-250 IF a=10 THEN LET y=y+1:LET x=x-1:GOTO 300
-260 IF a=2 THEN LET x=x-1:GOTO 300
-270 IF a=6 THEN LET x=x-1:LET y=y-1
-300 IF x>254 THEN LET x=0
-310 IF y>174 THEN LET y=0
-320 IF x<0 THEN LET x=255
-330 IF y<0 THEN LET y=175
-400 IF FN z() THEN LET c=c+1
-410 IF c=7 THEN LET c=0
-420 INK c: GOTO 90
+    10 REM "JOYSTICK"
+    20 DEF FN j()=IN 31: DEF FN z()=FN j()>15
+    30 LET x=40:LET y=20:LET c=0
+    90 PLOT x,y
+    100 LET a=FN j()
+    200 IF a=4 THEN LET y=y-1:GOTO 300
+    210 IF a=5 THEN LET y=y-1:LET x=x+1:GOTO 300
+    220 IF a=1 THEN LET x=x+1:GOTO 300
+    230 IF a=9 THEN LET x=x+1:LET y=y+1:GOTO 300
+    240 IF a=8 THEN LET y=y+1:GOTO 300
+    250 IF a=10 THEN LET y=y+1:LET x=x-1:GOTO 300
+    260 IF a=2 THEN LET x=x-1:GOTO 300
+    270 IF a=6 THEN LET x=x-1:LET y=y-1
+    300 IF x>254 THEN LET x=0
+    310 IF y>174 THEN LET y=0
+    320 IF x<0 THEN LET x=255
+    330 IF y<0 THEN LET y=175
+    400 IF FN z() THEN LET c=c+1
+    410 IF c=7 THEN LET c=0
+    420 INK c: GOTO 90
 
 
 El mismo listado adaptado a la norma Sinclair:
 
-10 REM "JOYSTICK"
-20 DEF FN j(x)=IN (61438 +(1998 and x=2))-(170-(5 and x=2)
-30 LET x=40:LET y=20:LET c=0
-90 PLOT x,y
-100 LET a=FN j(1)
-110 IF a=17 THEN LET y=y-1:GOTO 300
-120 IF a=9 THEN LET y=y-1:LET x=x+1:GOTO 300
-130 IF a=13 THEN LET x=x+1:GOTO 300
-140 IF a=11 THEN LET x=x+1:LET y=y+1:GOTO 300
-150 IF a=19 THEN LET y=y+1:GOTO 300
-160 IF a=3 THEN LET y=y+1:LET x=x-1:GOTO 300
-170 IF a=5 THEN LET x=x-1:GOTO 300
-180 IF a=1 THEN LET x=x-1:LET y=y-1
-300 IF x>254 THEN LET x=0
-310 IF y>174 THEN LET y=0
-320 IF x<0 THEN LET x=255
-330 IF y<0 THEN LET y=175
-400 IF a=20 THEN LET c=c+1
-410 IF c=7 THEN LET c=0
-420 INK c: GOTO 90
+    10 REM "JOYSTICK"
+    20 DEF FN j(x)=IN (61438 +(1998 and x=2))-(170-(5 and x=2)
+    30 LET x=40:LET y=20:LET c=0
+    90 PLOT x,y
+    100 LET a=FN j(1)
+    110 IF a=17 THEN LET y=y-1:GOTO 300
+    120 IF a=9 THEN LET y=y-1:LET x=x+1:GOTO 300
+    130 IF a=13 THEN LET x=x+1:GOTO 300
+    140 IF a=11 THEN LET x=x+1:LET y=y+1:GOTO 300
+    150 IF a=19 THEN LET y=y+1:GOTO 300
+    160 IF a=3 THEN LET y=y+1:LET x=x-1:GOTO 300
+    170 IF a=5 THEN LET x=x-1:GOTO 300
+    180 IF a=1 THEN LET x=x-1:LET y=y-1
+    300 IF x>254 THEN LET x=0
+    310 IF y>174 THEN LET y=0
+    320 IF x<0 THEN LET x=255
+    330 IF y<0 THEN LET y=175
+    400 IF a=20 THEN LET c=c+1
+    410 IF c=7 THEN LET c=0
+    420 INK c: GOTO 90
 
 
 
