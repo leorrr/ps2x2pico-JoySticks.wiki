@@ -158,8 +158,8 @@ al port 31, de modo que su lectura era mediante IN 31.
 Siendo asi, las funciones STICK y STRIG de Atari o JOY de Amstrad
 se definen como sigue:
 
-DEF FN j()=IN 31 - para leer el joystick
-DEF FN z()=FN j()>15 - para leer cuando se pulsa el boton de disparo
+    DEF FN j()=IN 31 - para leer el joystick
+    DEF FN z()=FN j()>15 - para leer cuando se pulsa el boton de disparo
 
        26     24      25
          *     *     *
@@ -173,7 +173,7 @@ DEF FN z()=FN j()>15 - para leer cuando se pulsa el boton de disparo
          *     *     *
         22     20      21
 
-disparo = 16 (*)
+    disparo = 16 (*)
 
 
 JOYSTICK FULLER
@@ -183,8 +183,8 @@ al puerto 127, de modo que su lectura era mediante IN 127.
 Ahora, las funciones STICK y STRIG de Atari o JOY de Amstrad se definen como
 sigue:
 
-DEF FN j()= IN 127 - lee el joystick
-DEF FN z()= FN j() < 128 - lee cuando se pulsa el boton de disparo
+    DEF FN j()= IN 127 - lee el joystick
+    DEF FN z()= FN j() < 128 - lee cuando se pulsa el boton de disparo
 
           122     126     118
              *     *     *
@@ -198,29 +198,29 @@ DEF FN z()= FN j() < 128 - lee cuando se pulsa el boton de disparo
              *     *     *
           121     125     117
 
-disparo = 127 (*)
+    disparo = 127 (*)
 
 
 JOYSTICK SINCLAIR
 La norma Sinclair permite en cambio conectar dos joystick al Spectrum,
 resultando:
 
-Key  Joystick 2      Key  Joystick 1 
- 1   izq.	      6   izq. 
- 2   der.	      7   der. 
- 3   abajo	      8   abajo 
- 4   arriba	      9   arriba
- 5   disparo	     10   disp. 
+    Key  Joystick 2      Key  Joystick 1 
+     1   izq.	      6   izq. 
+     2   der.	      7   der. 
+     3   abajo	      8   abajo 
+     4   arriba	      9   arriba
+     5   disparo	     10   disp. 
 
-IN 61438 lee joystick 1    IN 63486 lee joystick 2 
-bit 0   'disp.'		   bit 4    'disp.' 
-bit 1   'arr.'		   bit 3    'arr.' 
-bit 2   'abj.'		   bit 2    'abj.' 
-bit 3   'der.'		   bit 1    'der.' 
-bit 4   'izq.'		   bit 0    'izq.' 
+    IN 61438 lee joystick 1    IN 63486 lee joystick 2 
+    bit 0   'disp.'		   bit 4    'disp.' 
+    bit 1   'arr.'		   bit 3    'arr.' 
+    bit 2   'abj.'		   bit 2    'abj.' 
+    bit 3   'der.'		   bit 1    'der.' 
+    bit 4   'izq.'		   bit 0    'izq.' 
 
 De ese modo la función para leer los joysticks 1 y 2 es:
-DEF FN j()=IN 61438 - 170	DEF FN j()=IN 63486 - 165
+    DEF FN j()=IN 61438 - 170	DEF FN j()=IN 63486 - 165
 
         2      18      10		    1      2       0
          *     *      *		     +     +      +
@@ -237,7 +237,7 @@ DEF FN j()=IN 61438 - 170	DEF FN j()=IN 63486 - 165
 disparo = 20 (*)		disparo = 10 (+)
 
 Una mejora es formularla del sigte modo:
-DEF FN j(x)=IN (61438 +(1998 and x=2))-(170-(5 and x=2)
+    DEF FN j(x)=IN (61438 +(1998 and x=2))-(170-(5 and x=2)
 donde x = 1 (joyst 1) y 2 (joyst 2)
 El dilema estriba ahora en la lectura del botón de disparo, ya que si
 se usa el mando 1 entonces DEF FN z()=FN j() - 1,
@@ -257,16 +257,16 @@ EL TECLADO DEL SPECTRUM
 Para leer todo el teclado del mismo modo en que se leen los joysticks de
 la norma Sinclair hay que definir la sigte. función:
 
-DEF FN k(m,n)=(n= IN (254+256*(255-2^m)-170)
+    DEF FN k(m,n)=(n= IN (254+256*(255-2^m)-170)
 
-donde m = 0: CS - V
-	  1: A - G
-	  2: Q - T
-	  3: 1 - 5 (joyst.Sinclair 2)
-	  4: 6 - 0 (joyst.Sinclair 1)
-	  5: Y - P
-	  6: H - ENTER
-	  7: B - SPACE
+    donde m = 0: CS - V
+    	  1: A - G
+    	  2: Q - T
+    	  3: 1 - 5 (joyst.Sinclair 2)
+    	  4: 6 - 0 (joyst.Sinclair 1)
+    	  5: Y - P
+    	  6: H - ENTER
+    	  7: B - SPACE
 
 Donde  FN k(4,n) equivale a FN j(1) del ejemplo anterior.
 siendo n = cualquiera de los valores devueltos por FN j(1) y FN j(2)
