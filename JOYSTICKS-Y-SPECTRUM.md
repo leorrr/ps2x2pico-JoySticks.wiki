@@ -28,11 +28,12 @@ mientras los modelos 400 y 800 admitian hasta 4 mandos (0-3)
 los modelos XL y XE solo admiten 2 (0-1)
 devuelve un valor dependiendo de la posicion en que está la palanca de
 juego, siendo los valores:
-	14 = arri.	10 = arr. izq.
-	13 = abj.	 6 = arr. der.
-	11 = izq.	 5 = abj. der.
-	 7 = der.	 9 = abj. izq.
-	15 - si no se hace ningun movimiento
+
+    	14 = arri.	10 = arr. izq.
+    	13 = abj.	 6 = arr. der.
+    	11 = izq.	 5 = abj. der.
+    	 7 = der.	 9 = abj. izq.
+    	15 - si no se hace ningun movimiento
 
 STRIG (n)
 devuelve 0 cada vez que se pulsa el boton de disparo.
@@ -45,13 +46,14 @@ Locomotive Basic tiene una sola funcion para leer los mandos de juego:
 JOY (n)
 donde n = 0 / 1  - para elegir el joystick a usar
 y devuelve los sigtes valores:
-	bit	 decimal
-	0:arr.	     1
-	1:abj.	     2
-	2:izq.	     4
-	3:der.	     8
-	4:disp.2    16
-	5:disp.1    32
+
+    	bit	 decimal
+    	0:arr.	     1
+    	1:abj.	     2
+    	2:izq.	     4
+     	3:der.	     8
+    	4:disp.2    16
+    	5:disp.1    32
 De este modo, si se pulsa el boton de disparo del joystick 1,
 mientras se mueve la palanca a la izquierda, JOY(0) devolverá 20,
 que es la suma de 16 + 4.
@@ -64,7 +66,9 @@ Vic-20 tenia un conector para un solo joystick y hay que leer las
 posiciones 37151 y 37152, que son sus puertos A y B.
 Antes de leer los puertos deben configurarse pokeando en 37139 a 0 y
 37154 como se ve en el ejemplo:
+
 	A=PEEK(37151):POKE37154,127:B=PEEK(37152):POKE37154,255
+
 	(A AND 4)=0	- Arriba	- bit 2
 	(A AND 8)=0	- abajo		-  "  3
 	(A AND 16)=0	- Izq.		-  "  4
@@ -77,16 +81,17 @@ Antes de leer los puertos deben configurarse pokeando en 37139 a 0 y
 
 En el caso del C=64, este ofrecia la posibilidad de usar dos mandos,
 los cuales se leen mediante PEEK a:
-		P1(56321) P2(56320) P1(disp) P2(disp)
-centrado	255	  127	    239      111
-arr.		254	  126	    238	     110
-abj.		253	  125	    237	     109
-izq.		251	  123	    235	     107
-der.		247	  119	    231	     103
-arr. izq.	250	  122	    234	     106
-arr. der.	246	  118	    230	     102
-abj. izq.	249	  121	    233	     105
-abj. der.	245	  117	    229	     101
+
+    		P1(56321) P2(56320) P1(disp) P2(disp)
+    centrado	255	  127	    239      111
+    arr.		254	  126	    238	     110
+    abj.		253	  125	    237	     109
+    izq.		251	  123	    235	     107
+    der.		247	  119	    231	     103
+    arr. izq.	250	  122	    234	     106
+    arr. der.	246	  118	    230	     102
+    abj. izq.	249	  121	    233	     105
+    abj. der.	245	  117	    229	     101
 
 El joystick del puerto 2 se puede leer tambien del modo sigte:
 	J=PEEK(56320)
@@ -106,6 +111,7 @@ una funcion para leer los mandos:
 JOY (n)
 donde n = 1 / 2  - para elegir el joystick a usar
 y devuelve los sigtes valores:
+
 	    0  - neutro
 	    1  - arr.
 	    2  - arr. der. 
@@ -123,24 +129,24 @@ TS-2068 / TC-2068
 Ahora, vamos a mencionar la funcion extra con la que TIMEX dotó a su
 versión TS-2068:
 
-STICk (m,n)
-donde:	m = 1 - para leer los movimientos de la planca de juego
-	  = 2 - lee si se pulsa el boton de disparo
-        n = 1 - si elegimos el joystick izquierdo
-          = 2 - si usamos el joyst. derecho
-devuelve    0 - inmovil
-	    1  - arr.
-	    5  - arr. izq. 
-	    4  - izq.
-	    6  - abj. izq.
-	    2  - abj.
-	   10  - abj. der.
-	    8  - der.
-	    9  - arr. der.
-para m = 1 
-y	  1 - si se pulsa el disparo
-	  0 - si no
-para m = 2
+    STICk (m,n)
+    donde:	m = 1 - para leer los movimientos de la planca de juego
+    	  = 2 - lee si se pulsa el boton de disparo
+            n = 1 - si elegimos el joystick izquierdo
+              = 2 - si usamos el joyst. derecho
+    devuelve    0 - inmovil
+    	    1  - arr.
+    	    5  - arr. izq. 
+    	    4  - izq.
+    	    6  - abj. izq.
+    	    2  - abj.
+    	   10  - abj. der.
+    	    8  - der.
+    	    9  - arr. der.
+    para m = 1 
+    y	  1 - si se pulsa el disparo
+    	  0 - si no
+    para m = 2
 
 
 
