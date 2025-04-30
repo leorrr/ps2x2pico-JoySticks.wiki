@@ -7,4 +7,4 @@ En esta wiki ire dejando la informacion que encuentre sobre el tema joysticks.
 6. [Use a retro DB9 joystick with Raspberry Pi 400](https://magpi.raspberrypi.com/articles/use-a-retro-db9-joystick-with-raspberry-pi-400)
 7. [db9_gpio_rpi](https://github.com/marqs85/db9_gpio_rpi)
 8. [Funcionamiento Mando Nintendo Nes](https://www.youtube.com/watch?v=dahbvSYV0KA&t=301s)
-8a.[Funcionamiento Mando Nintendo SNES](https://learn.adafruit.com/super-nintendo-usb-controller/how-it-works)
+9.[Funcionamiento Mando Nintendo SNES](https://learn.adafruit.com/super-nintendo-usb-controller/how-it-works)
