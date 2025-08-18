@@ -9,4 +9,4 @@ En esta wiki ire dejando la informacion que encuentre sobre el tema joysticks.
 8. [Funcionamiento Mando Nintendo Nes](https://www.youtube.com/watch?v=dahbvSYV0KA&t=301s)
 9. [Funcionamiento Mando Nintendo SNES](https://learn.adafruit.com/super-nintendo-usb-controller/how-it-works)
 10. [Driver para usar mandos xbox 360](https://github.com/Ryzee119/tusb_xinput)
-11. [xinput_gamepad microsoft](https://learn.microsoft.com/en-us/windows/win32/api/xinput/ns-xinput-xinput_gamepad)
+11.[XINPUT_GAMEPAD structure microsoft](https://learn.microsoft.com/en-us/windows/win32/api/xinput/ns-xinput-xinput_gamepad)
