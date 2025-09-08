@@ -12,3 +12,4 @@ En esta wiki ire dejando la informacion que encuentre sobre el tema joysticks.
 11. [XINPUT_GAMEPAD structure microsoft](https://learn.microsoft.com/en-us/windows/win32/api/xinput/ns-xinput-xinput_gamepad)
 12. [HID Report Descriptor, ¿qué es y cómo usarlo?](https://kenjikawaida.medium.com/hid-report-descriptor-qu%C3%A9-es-y-c%C3%B3mo-usarlo-804d903d2c7f)
 13. [USB Descriptor and Request Parser](https://eleccelerator.com/usbdescreqparser/)
+14. [Device Class Definition for Human Interface Devices (HID) Version 1.11](http://specs.slions.net/usb/hid1_11.html)
