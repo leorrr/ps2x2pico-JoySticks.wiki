@@ -15,3 +15,4 @@ En esta wiki ire dejando la informacion que encuentre sobre el tema joysticks.
 14. [Device Class Definition for Human Interface Devices (HID) Version 1.11](http://specs.slions.net/usb/hid1_11.html)
 15. [XBox 360 Controller Wired Controller Information](https://tattiebogle.net/ProjectRoot/Xbox360Controller/UsbInfo)]
 16. [understanding-the-xbox-360-wired-controllers-usb-data](https://www.partsnotincluded.com/understanding-the-xbox-360-wired-controllers-usb-data/)
+17. [xbox-360-controller-led-animations-info](https://www.partsnotincluded.com/xbox-360-controller-led-animations-info/)
