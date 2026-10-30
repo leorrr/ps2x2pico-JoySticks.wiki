@@ -3,7 +3,7 @@ En esta wiki ire dejando la informacion que encuentre sobre el tema joysticks.
 2. [Sega Genesis joystick controller pins and signals](https://pinoutguide.com/Game/genesiscontroller_pinout.shtml)
 3. [HID-KEYCODE](https://github.com/leorrr/ps2x2pico-JoySticks/wiki/hid.h--HID-KEYCODE-from-TinyUSB-stack)
 4. [How-To-Read-Sega-Controllers by jonthysell](https://github.com/jonthysell/SegaController/wiki/How-To-Read-Sega-Controllers)
-5. [Reading a Mega Drive Controller from Raspberry Pi Pico](https://www.evolutional.co.uk/post/pico-megadrive-controller/)
+5. [Reading a Mega Drive Controller from Raspberry Pi Pico](https://www.evolutional.co.uk/post/pico-megadrive-controller/) CAIDO
 6. [Use a retro DB9 joystick with Raspberry Pi 400](https://magpi.raspberrypi.com/articles/use-a-retro-db9-joystick-with-raspberry-pi-400)
 7. [db9_gpio_rpi](https://github.com/marqs85/db9_gpio_rpi)
 8. [Funcionamiento Mando Nintendo Nes](https://www.youtube.com/watch?v=dahbvSYV0KA&t=301s)
