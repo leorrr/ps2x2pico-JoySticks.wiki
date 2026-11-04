@@ -1,6 +1,6 @@
 
 Macro | Valor RGB | Aspecto | Cuándo se enciende | Dónde
---- | --- | --- | --- | ---
+--- | ----- | --- | --- | ---
 azul | 0, 0, 255 | Azul | Se conecta y se registra un dispositivo HID (teclado, ratón o gamepad USB) | tuh_hid_mount_cb (ps2x2pico.c)
 verde | 255, 255, 0 | Amarillo | Se conecta un mando XInput (Xbox 360) | tuh_xinput_mount_cb (ps2x2pico.c)
 negro | 0, 0, 0 | Apagado | Se desconecta un dispositivo HID o un mando XInput | tuh_hid_umount_cb y tuh_xinput_umount_cb (ps2x2pico.c)
